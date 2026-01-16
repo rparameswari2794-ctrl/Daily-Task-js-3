@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 JavaScript Mini Apps</title>
+<style>
+body{font-family:Arial;background:#f3f4f6;padding:20px}
+section{background:#fff;padding:15px;margin-bottom:20px;border-radius:8px}
+h2{color:#2563eb}
+input,select,textarea,button{padding:6px;margin:4px 0;width:100%}
+button{background:#2563eb;color:#fff;border:none;border-radius:4px}
+.list li{margin:4px 0}
+.flex{display:flex;gap:10px}
+.card{background:#e5e7eb;padding:10px;border-radius:6px}
+.hidden{display:none}
+progress{width:100%}
+</style>
+</head>
+<body>
+
+<!-- Task 1 -->
+<section><h2>Task 1: Student Registration</h2>
+<input id="sname" placeholder="Name"><button onclick="addStudent()">Add</button>
+<ul id="students"></ul></section>
+
+<!-- Task 2 -->
+<section><h2>Task 2: Login & Logout</h2>
+<input id="lu" placeholder="Username"><button onclick="login()">Login</button>
+<button onclick="logout()">Logout</button><div id="loginStatus"></div></section>
+
+<!-- Task 3 -->
+<section><h2>Task 3: To-Do Manager</h2>
+<input id="todoInput"><button onclick="addTodo()">Add</button>
+<ul id="todos"></ul></section>
+
+<!-- Task 4 -->
+<section><h2>Task 4: Notes App</h2>
+<textarea id="note"></textarea><button onclick="saveNote()">Save</button>
+<ul id="notes"></ul></section>
+
+<!-- Task 5 -->
+<section><h2>Task 5: Profile Manager</h2>
+<input id="pname"><div id="ppreview"></div></section>
+
+<!-- Task 6 -->
+<section><h2>Task 6: Contact Manager</h2>
+<input id="contact"><button onclick="addContact()">Add</button><ul id="contacts"></ul></section>
+
+<!-- Task 7 -->
+<section><h2>Task 7: Feedback App</h2>
+<select id="rating"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+<button onclick="addFeedback()">Add</button><div id="avgRate"></div></section>
+
+<!-- Task 8 -->
+<section><h2>Task 8: Expense Tracker</h2>
+<input id="amount" type="number"><button onclick="addExpense()">Add</button>
+<div id="balance"></div></section>
+
+<!-- Task 9 -->
+<section><h2>Task 9: Daily Planner</h2>
+<input id="task"><button onclick="addDayTask()">Add</button><ul id="dayTasks"></ul></section>
+
+<!-- Task 10 -->
+<section><h2>Task 10: Password Strength</h2>
+<input id="pwd" type="password"><div id="strength"></div></section>
+
+<!-- Task 11 -->
+<section><h2>Task 11: Form Validation</h2>
+<input id="email11"><span id="err11"></span></section>
+
+<!-- Task 12 -->
+<section><h2>Task 12: Search Filter</h2>
+<input id="search12"><ul id="products"><li>Apple</li><li>Orange</li><li>Banana</li></ul></section>
+
+<!-- Task 13 -->
+<section><h2>Task 13: Dashboard Navigation</h2>
+<button onclick="showTab('home')">Home</button><button onclick="showTab('users')">Users</button>
+<div id="home">Home Content</div><div id="users" class="hidden">Users Content</div></section>
+
+<!-- Task 14 -->
+<section><h2>Task 14: Multi Step Form</h2>
+<div id="stepA"><input id="stepVal"><button onclick="nextStep14()">Next</button></div>
+<div id="stepB" class="hidden">Done</div></section>
+
+<!-- Task 15 -->
+<section><h2>Task 15: Theme Switcher</h2>
+<button onclick="toggleTheme()">Toggle Theme</button></section>
+
+<!-- Task 16 -->
+<section><h2>Task 16: Login Attempts</h2>
+<button onclick="trackAttempt()">Attempt Login</button><div id="attempts"></div></section>
+
+<!-- Task 17 -->
+<section><h2>Task 17: Feedback Stats</h2>
+<div id="feedbackCount"></div></section>
+
+<!-- Task 18 -->
+<section><h2>Task 18: Admin Panel CRUD</h2>
+<input id="rec"><button onclick="addRec()">Add</button><ul id="records"></ul></section>
+
+<!-- Task 19 -->
+<section><h2>Task 19: Submission History</h2>
+<button onclick="addHistory()">Submit</button><ul id="history"></ul></section>
+
+<!-- Task 20 -->
+<section><h2>Task 20: Notification Center</h2>
+<button onclick="notify('Hello')">Notify</button><div id="notify"></div></section>
+
+<!-- Task 21 -->
+<section><h2>Task 21: Responsive Menu</h2>
+<div class="card">Resize window</div></section>
+
+<!-- Task 22 -->
+<section><h2>Task 22: Activity Tracker</h2>
+<button onclick="trackActivity()">Action</button><div id="activity"></div></section>
+
+<!-- Task 23 -->
+<section><h2>Task 23: Profile Completion</h2>
+<progress id="prog" value="40" max="100"></progress></section>
+
+<!-- Task 24 -->
+<section><h2>Task 24: Survey</h2>
+<button onclick="vote()">Vote</button><div id="votes"></div></section>
+
+<!-- Task 25 -->
+<section><h2>Task 25: Chat UI</h2>
+<div id="chat"></div><input id="msg"><button onclick="sendMsg()">Send</button></section>
+
+<!-- Task 26 -->
+<section><h2>Task 26: Settings Auto Save</h2>
+<input id="setting"></section>
+
+<!-- Task 27 -->
+<section><h2>Task 27: Product Manager</h2>
+<input id="prod"><button onclick="addProd()">Add</button><ul id="prodList"></ul></section>
+
+<!-- Task 28 -->
+<section><h2>Task 28: Registration Approval</h2>
+<button onclick="approve()">Approve</button><div id="status"></div></section>
+
+<!-- Task 29 -->
+<section><h2>Task 29: Draft Save</h2>
+<textarea id="draft"></textarea></section>
+
+<!-- Task 30 -->
+<section><h2>Task 30: Session Timeout</h2>
+<div id="timeout"></div></section>
+
+<!-- Task 31 -->
+<section><h2>Task 31: Mini CRM</h2>
+<ul><li>Customer A</li></ul></section>
+
+<!-- Task 32 -->
+<section><h2>Task 32: Support Tickets</h2>
+<ul><li>Ticket #1</li></ul></section>
+
+<!-- Task 33 -->
+<section><h2>Task 33: Attendance</h2>
+<button onclick="markPresent()">Present</button><div id="att"></div></section>
+
+<!-- Task 34 -->
+<section><h2>Task 34: Analytics</h2>
+<div class="card">Visitors: 1200</div></section>
+
+<!-- Task 35 -->
+<section><h2>Task 35: Form Wizard</h2>
+<div>Wizard Step Demo</div></section>
+
+<!-- Task 36 -->
+<section><h2>Task 36: User Roles</h2>
+<select id="role"><option>User</option><option>Admin</option></select></section>
+
+<!-- Task 37 -->
+<section><h2>Task 37: Polling</h2>
+<button onclick="poll()">Vote</button><div id="pollRes"></div></section>
+
+<!-- Task 38 -->
+<section><h2>Task 38: Image Preview</h2>
+<input type="file" onchange="previewImg(event)"><img id="img" width="80"></section>
+
+<!-- Task 39 -->
+<section><h2>Task 39: Notification Preference</h2>
+<input type="checkbox" id="np"></section>
+
+<!-- Task 40 -->
+<section><h2>Task 40: Login History</h2>
+<div id="logHist"></div></section>
+
+<!-- Task 41 -->
+<section><h2>Task 41: E-Learning Courses</h2>
+<ul><li>HTML</li><li>JS</li></ul></section>
+
+<!-- Task 42 -->
+<section><h2>Task 42: Task Progress</h2>
+<progress value="60" max="100"></progress></section>
+
+<!-- Task 43 -->
+<section><h2>Task 43: Validation Rules</h2>
+<div>Email must contain @</div></section>
+
+<!-- Task 44 -->
+<section><h2>Task 44: Account Deactivation</h2>
+<button onclick="deactivate()">Deactivate</button></section>
+
+<!-- Task 45 -->
+<section><h2>Task 45: Project Tracker</h2>
+<ul><li>Project 1</li></ul></section>
+
+<!-- Task 46 -->
+<section><h2>Task 46: System Settings</h2>
+<div>Settings Panel</div></section>
+
+<!-- Task 47 -->
+<section><h2>Task 47: User Report</h2>
+<button onclick="genReport()">Generate</button><div id="report"></div></section>
+
+<!-- Task 48 -->
+<section><h2>Task 48: Booking Form</h2>
+<input placeholder="Name"></section>
+
+<!-- Task 49 -->
+<section><h2>Task 49: Calculator</h2>
+<input id="a"><input id="b"><button onclick="calc()">Add</button><div id="res"></div></section>
+
+<!-- Task 50 -->
+<section><h2>Task 50: Mini Admin Dashboard</h2>
+<div class="flex"><div class="card">Users: 10</div><div class="card">Orders: 5</div></div></section>
+
+<script>
+// Task 1
+function addStudent(){students.innerHTML+=`<li>${sname.value}</li>`}
+
+// Task 2
+function login(){localStorage.setItem('user',lu.value);loginStatus.textContent='Logged in'}
+function logout(){localStorage.removeItem('user');loginStatus.textContent='Logged out'}
+
+// Task 3
+function addTodo(){todos.innerHTML+=`<li>${todoInput.value}</li>`}
+
+// Task 4
+function saveNote(){notes.innerHTML+=`<li>${note.value}</li>`}
+
+// Task 5
+pname.oninput=()=>ppreview.textContent=pname.value
+
+// Task 6
+function addContact(){contacts.innerHTML+=`<li>${contact.value}</li>`}
+
+// Task 7
+let rates=[]
+function addFeedback(){rates.push(+rating.value);avgRate.textContent='Avg: '+(rates.reduce((a,b)=>a+b,0)/rates.length).toFixed(1)}
+
+// Task 8
+let bal=0
+function addExpense(){bal+=+amount.value;balance.textContent='Balance: '+bal}
+
+// Task 9
+function addDayTask(){dayTasks.innerHTML+=`<li>${task.value}</li>`}
+
+// Task 10
+pwd.oninput=()=>strength.textContent=pwd.value.length<6?'Weak':'Strong'
+
+// Task 11
+email11.oninput=()=>err11.textContent=email11.value.includes('@')?'':'Invalid'
+
+// Task 12
+search12.oninput=()=>{[...products.children].forEach(li=>li.style.display=li.textContent.toLowerCase().includes(search12.value.toLowerCase())?'':'none')}
+
+// Task 13
+function showTab(id){home.classList.add('hidden');users.classList.add('hidden');document.getElementById(id).classList.remove('hidden')}
+
+// Task 14
+function nextStep14(){stepA.classList.add('hidden');stepB.classList.remove('hidden')}
+
+// Task 15
+function toggleTheme(){document.body.style.background=document.body.style.background=='black'?'#f3f4f6':'black'}
+
+// Task 16
+let att=0
+function trackAttempt(){attempts.textContent=++att}
+
+// Task 17
+feedbackCount.textContent='Feedback entries: '+rates.length
+
+// Task 18
+function addRec(){records.innerHTML+=`<li>${rec.value}</li>`}
+
+// Task 19
+function addHistory(){history.innerHTML+=`<li>${new Date().toLocaleString()}</li>`}
+
+// Task 20
+function notify(msg){notify.textContent=msg}
+
+// Task 22
+let act=0
+function trackActivity(){activity.textContent='Actions: '+(++act)}
+
+// Task 24
+let v=0
+function vote(){votes.textContent='Votes: '+(++v)}
+
+// Task 25
+function sendMsg(){chat.innerHTML+=`<div>${msg.value}</div>`}
+
+// Task 26
+document.getElementById('setting').value=localStorage.getItem('setting')||''
+setting.oninput=()=>localStorage.setItem('setting',setting.value)
+
+// Task 27
+function addProd(){prodList.innerHTML+=`<li>${prod.value}</li>`}
+
+// Task 28
+function approve(){status.textContent='Approved'}
+
+// Task 29
+draft.value=localStorage.getItem('draft')||''
+draft.oninput=()=>localStorage.setItem('draft',draft.value)
+
+// Task 30
+setTimeout(()=>timeout.textContent='Session Expiring!',5000)
+
+// Task 33
+function markPresent(){att.textContent='Present'}
+
+// Task 37
+let pv=0
+function poll(){pollRes.textContent='Votes: '+(++pv)}
+
+// Task 38
+function previewImg(e){img.src=URL.createObjectURL(e.target.files[0])}
+
+// Task 40
+logHist.textContent='Login history demo'
+
+// Task 44
+function deactivate(){alert('Account Deactivated')}
+
+// Task 47
+function genReport(){report.textContent='User report generated'}
+
+// Task 49
+function calc(){res.textContent=+a.value + +b.value}
+
+// ===== Task 50: Mini Admin Dashboard (Dynamic Cards) =====
+
+let usersCount = 10;
+let ordersCount = 5;
+
+const userCountEl = document.getElementById("userCount");
+const orderCountEl = document.getElementById("orderCount");
+
+// Simulate data updates every 3 seconds
+setInterval(() => {
+  usersCount += Math.floor(Math.random() * 3);   // +0 to 2 users
+  ordersCount += Math.floor(Math.random() * 2);  // +0 to 1 order
+
+  userCountEl.textContent = usersCount;
+  orderCountEl.textContent = ordersCount;
+}, 3000);
+
+</script>
+</body>
+</html>
+

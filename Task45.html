@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 Advanced JavaScript Mini Apps</title>
+<style>
+body{font-family:Arial;background:#f4f6fb;padding:20px}
+section{background:#fff;padding:15px;margin-bottom:20px;border-radius:8px;box-shadow:0 0 5px #ccc}
+h2{color:#2563eb}
+input,button,select,textarea{padding:6px;margin:4px 0;width:100%}
+button{background:#2563eb;color:#fff;border:none;border-radius:4px}
+.card{background:#e5e7eb;padding:10px;margin:5px;border-radius:6px}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #ccc;padding:5px}
+.nav button{margin-right:5px}
+</style>
+</head>
+<body>
+<h1>50 Advanced JavaScript Mini Apps</h1>
+
+<!-- 1 -->
+<section><h2>1. Login System (localStorage)</h2>
+<input id="luser" placeholder="Username"><input id="lpass" type="password" placeholder="Password">
+<button onclick="login1()">Login</button><button onclick="logout1()">Logout</button>
+<div id="lstatus"></div></section>
+
+<!-- 2 -->
+<section><h2>2. CRUD User Manager</h2>
+<input id="crudName"><button onclick="addUser()">Add</button>
+<ul id="crudList"></ul></section>
+
+<!-- 3 -->
+<section><h2>3. Dynamic Table Filter</h2>
+<input id="tableSearch"><table><tbody id="tableBody"><tr><td>Apple</td></tr><tr><td>Orange</td></tr></tbody></table></section>
+
+<!-- 4 -->
+<section><h2>4. Form Validation</h2>
+<input id="valEmail" placeholder="Email"><div id="valErr"></div></section>
+
+<!-- 5 -->
+<section><h2>5. Persistent ToDo</h2>
+<input id="todo5"><button onclick="addTodo5()">Add</button><ul id="todoList5"></ul></section>
+
+<!-- 6 -->
+<section><h2>6. Theme Switcher</h2>
+<button onclick="toggleTheme6()">Toggle Theme</button></section>
+
+<!-- 7 -->
+<section><h2>7. Pagination</h2>
+<div id="pageData"></div><button onclick="prevPage()">Prev</button><button onclick="nextPage()">Next</button></section>
+
+<!-- 8 -->
+<section><h2>8. Modal App</h2>
+<button onclick="openModal()">Open Modal</button>
+<div id="modal" class="hidden"><div class="card">Modal Content <button onclick="closeModal()">Close</button></div></div></section>
+
+<!-- 9 -->
+<section><h2>9. Multi-Step Form</h2>
+<div id="step1">Step 1 <button onclick="nextStep()">Next</button></div>
+<div id="step2" class="hidden">Step 2 Completed</div></section>
+
+<!-- 10 -->
+<section><h2>10. Dashboard Navigation</h2>
+<div class="nav"><button onclick="showTab10('home')">Home</button><button onclick="showTab10('users')">Users</button></div>
+<div id="home10">Home Section</div><div id="users10" class="hidden">Users Section</div></section>
+
+<!-- 11 -->
+<section><h2>11. Search Suggestions</h2>
+<input id="suggest"><ul id="sugList"></ul></section>
+
+<!-- 12 -->
+<section><h2>12. Password Strength</h2>
+<input id="pwd12" type="password"><div id="pwdStr"></div></section>
+
+<!-- 13 -->
+<section><h2>13. Notification System</h2>
+<button onclick="notify13('Saved')">Notify</button><div id="notifyBox"></div></section>
+
+<!-- 14 -->
+<section><h2>14. Auto Save Form</h2>
+<input id="auto14"></section>
+
+<!-- 15 -->
+<section><h2>15. Profile Editor</h2>
+<input id="pname15"><div id="preview15"></div></section>
+
+<!-- 16 -->
+<section><h2>16. Sortable Table</h2>
+<button onclick="sortTable()">Sort</button>
+<table><tbody id="sortBody"><tr><td>3</td></tr><tr><td>1</td></tr><tr><td>2</td></tr></tbody></table></section>
+
+<!-- 17 -->
+<section><h2>17. Responsive Navbar</h2><div class="card">Resize window</div></section>
+
+<!-- 18 -->
+<section><h2>18. Role Based UI</h2>
+<select id="role18"><option>User</option><option>Admin</option></select><div id="adminPanel" class="hidden">Admin Only</div></section>
+
+<!-- 19 -->
+<section><h2>19. Cart Logic</h2>
+<button onclick="addCart()">Add Item</button><div id="cartCount">0</div></section>
+
+<!-- 20 -->
+<section><h2>20. Reusable Component</h2><div id="componentArea"></div></section>
+
+<!-- 21 -->
+<section><h2>21. Data Dashboard</h2><div class="card" id="users21"></div></section>
+
+<!-- 22 -->
+<section><h2>22. Confirmation Dialog</h2>
+<button onclick="confirm22()">Delete</button></section>
+
+<!-- 23 -->
+<section><h2>23. Image Upload Preview</h2>
+<input type="file" onchange="preview23(event)"><img id="img23" width="80"></section>
+
+<!-- 24 -->
+<section><h2>24. Submission Tracker</h2>
+<button onclick="track24()">Submit</button><div id="count24">0</div></section>
+
+<!-- 25 -->
+<section><h2>25. Session Timeout</h2><div id="timeout25"></div></section>
+
+<!-- 26 -->
+<section><h2>26. Settings Manager</h2>
+<input id="set26"></section>
+
+<!-- 27 -->
+<section><h2>27. Dynamic Dropdown</h2>
+<select id="drop27"></select></section>
+
+<!-- 28 -->
+<section><h2>28. Search Highlight</h2>
+<input id="search28"><p id="text28">JavaScript makes web interactive</p></section>
+
+<!-- 29 -->
+<section><h2>29. Progress Tracker</h2>
+<progress id="prog29" value="30" max="100"></progress></section>
+
+<!-- 30 -->
+<section><h2>30. Validation Library</h2><div>Email must contain @</div></section>
+
+<!-- 31 -->
+<section><h2>31. Mini Admin Panel</h2><div class="card">Admin CRUD Demo</div></section>
+
+<!-- 32 -->
+<section><h2>32. Activity Log</h2><ul id="log32"></ul></section>
+
+<!-- 33 -->
+<section><h2>33. Offline Handling</h2><div id="offline33"></div></section>
+
+<!-- 34 -->
+<section><h2>34. Conditional Wizard</h2><div>Wizard Logic</div></section>
+
+<!-- 35 -->
+<section><h2>35. Dashboard Notifications</h2><div id="dashNotify"></div></section>
+
+<!-- 36 -->
+<section><h2>36. Responsive Grid</h2><div class="card">Grid Item</div></section>
+
+<!-- 37 -->
+<section><h2>37. Feedback Analyzer</h2><div id="avg37"></div></section>
+
+<!-- 38 -->
+<section><h2>38. State Manager</h2><div id="state38"></div></section>
+
+<!-- 39 -->
+<section><h2>39. Tabs</h2>
+<button onclick="tab39('a')">A</button><button onclick="tab39('b')">B</button>
+<div id="a39">Tab A</div><div id="b39" class="hidden">Tab B</div></section>
+
+<!-- 40 -->
+<section><h2>40. Search Dashboard</h2><input></section>
+
+<!-- 41 -->
+<section><h2>41. Rules Engine</h2><div>Rules Defined</div></section>
+
+<!-- 42 -->
+<section><h2>42. Login Attempt Limit</h2><button onclick="attempt42()">Login</button><div id="attempt42"></div></section>
+
+<!-- 43 -->
+<section><h2>43. Dynamic Loader</h2><button onclick="load43()">Load</button><div id="load43"></div></section>
+
+<!-- 44 -->
+<section><h2>44. Reporting Dashboard</h2><div id="rep44"></div></section>
+
+<!-- 45 -->
+<section><h2>45. Keyboard Accessibility</h2><input onkeydown="key45(event)"></section>
+
+<!-- 46 -->
+<section><h2>46. UI Error Handler</h2><button onclick="err46()">Trigger</button><div id="err46"></div></section>
+
+<!-- 47 -->
+<section><h2>47. Theme Customizer</h2><input type="color" id="color47"></section>
+
+<!-- 48 -->
+<section><h2>48. User Onboarding</h2><div id="onboard48">Welcome</div></section>
+
+<!-- 49 -->
+<section><h2>49. Client Routing</h2><button onclick="route49('home')">Home</button><button onclick="route49('about')">About</button><div id="view49"></div></section>
+
+<!-- 50 -->
+<section>
+<h2>50. Complete Mini Application</h2>
+
+<form id="t50Form">
+  <input id="t50Name" placeholder="Name">
+  <input id="t50Email" placeholder="Email">
+  <button type="submit">Add User</button>
+  <p id="t50Error" style="color:red"></p>
+</form>
+
+<div class="card">Total Users: <span id="t50Total">0</span></div>
+
+<table border="1" width="100%">
+  <tbody id="t50Table"></tbody>
+</table>
+</section>
+
+
+<script>
+// Task 1
+function login1(){localStorage.setItem('user',luser.value);lstatus.textContent='Logged In'}
+function logout1(){localStorage.removeItem('user');lstatus.textContent='Logged Out'}
+
+// Task 2
+function addUser(){crudList.innerHTML+=`<li>${crudName.value}</li>`}
+
+// Task 3
+tableSearch.oninput=()=>{[...tableBody.rows].forEach(r=>r.style.display=r.textContent.toLowerCase().includes(tableSearch.value.toLowerCase())?'':'none')}
+
+// Task 4
+valEmail.oninput=()=>valErr.textContent=valEmail.value.includes('@')?'':'Invalid email'
+
+// Task 5
+function addTodo5(){let arr=JSON.parse(localStorage.getItem('todo5')||'[]');arr.push(todo5.value);localStorage.setItem('todo5',JSON.stringify(arr));todoList5.innerHTML+=`<li>${todo5.value}</li>`}
+
+// Task 6
+function toggleTheme6(){document.body.classList.toggle('dark')}
+
+// Task 7
+let page=1;const data7=[1,2,3,4,5,6,7,8,9];function render7(){pageData.textContent=data7.slice((page-1)*3,page*3)}function nextPage(){page++;render7()}function prevPage(){page--;render7()}render7()
+
+// Task 8
+function openModal(){modal.classList.remove('hidden')}function closeModal(){modal.classList.add('hidden')}
+
+// Task 9
+function nextStep(){step1.classList.add('hidden');step2.classList.remove('hidden')}
+
+// Task 10
+function showTab10(id){home10.classList.add('hidden');users10.classList.add('hidden');document.getElementById(id+'10').classList.remove('hidden')}
+
+// Task 11
+const words=['Apple','Orange','Banana','Mango'];suggest.oninput=()=>{sugList.innerHTML='';words.filter(w=>w.toLowerCase().includes(suggest.value.toLowerCase())).forEach(w=>sugList.innerHTML+=`<li>${w}</li>`)}
+
+// Task 12
+pwd12.oninput=()=>pwdStr.textContent=pwd12.value.length<6?'Weak':'Strong'
+
+// Task 13
+function notify13(msg){notifyBox.textContent=msg;setTimeout(()=>notifyBox.textContent='',2000)}
+
+// Task 14
+auto14.value=localStorage.getItem('auto14')||'';auto14.oninput=()=>localStorage.setItem('auto14',auto14.value)
+
+// Task 15
+pname15.oninput=()=>preview15.textContent=pname15.value
+
+// Task 16
+function sortTable(){let rows=[...sortBody.rows];rows.sort((a,b)=>a.textContent-b.textContent);sortBody.innerHTML='';rows.forEach(r=>sortBody.appendChild(r))}
+
+// Task 18
+role18.onchange=()=>adminPanel.classList.toggle('hidden',role18.value!=='Admin')
+
+// Task 19
+let cart=0;function addCart(){cartCount.textContent=++cart}
+
+// Task 20
+function createCard(text){return `<div class='card'>${text}</div>`};componentArea.innerHTML=createCard('Reusable Component')
+
+// Task 21
+users21.textContent='Users: 150'
+
+// Task 22
+function confirm22(){confirm('Are you sure?')}
+
+// Task 23
+function preview23(e){img23.src=URL.createObjectURL(e.target.files[0])}
+
+// Task 24
+let c24=0;function track24(){count24.textContent=++c24}
+
+// Task 25
+setTimeout(()=>timeout25.textContent='Session Expiring!',4000)
+
+// Task 26
+set26.value=localStorage.getItem('set26')||'';set26.oninput=()=>localStorage.setItem('set26',set26.value)
+
+// Task 27
+['A','B','C'].forEach(v=>drop27.innerHTML+=`<option>${v}</option>`)
+
+// Task 28
+search28.oninput=()=>{text28.innerHTML=text28.textContent.replaceAll(search28.value,`<mark>${search28.value}</mark>`)}
+
+// Task 29
+setInterval(()=>prog29.value+=5,1000)
+
+// Task 32
+function log32Action(){log32.innerHTML+=`<li>Action</li>`}
+
+// Task 33
+offline33.textContent=navigator.onLine?'Online':'Offline'
+
+// Task 37
+avg37.textContent='Average: 4.2'
+
+// Task 38
+let state={count:0};state38.textContent=state.count
+
+// Task 39
+function tab39(t){a39.classList.add('hidden');b39.classList.add('hidden');document.getElementById(t+'39').classList.remove('hidden')}
+
+// Task 42
+let a42=0;function attempt42(){attempt42.textContent=++a42}
+
+// Task 43
+function load43(){load43.textContent='Loaded content dynamically'}
+
+// Task 44
+rep44.textContent='Reports ready'
+
+// Task 45
+function key45(e){if(e.key==='Enter')alert('Enter pressed')}
+
+// Task 46
+function err46(){err46.textContent='UI Error Occurred'}
+
+// Task 47
+color47.oninput=()=>document.body.style.background=color47.value
+
+// Task 49
+function route49(p){view49.textContent='Page: '+p}
+
+// Task 50 - Simple Mini Application
+
+const form = document.getElementById("t50Form");
+const nameInput = document.getElementById("t50Name");
+const emailInput = document.getElementById("t50Email");
+const errorMsg = document.getElementById("t50Error");
+const table = document.getElementById("t50Table");
+const total = document.getElementById("t50Total");
+
+let users = JSON.parse(localStorage.getItem("users50")) || [];
+
+// Show users
+function renderUsers() {
+  table.innerHTML = "";
+  users.forEach((u, i) => {
+    table.innerHTML += `
+      <tr>
+        <td>${u.name}</td>
+        <td>${u.email}</td>
+        <td><button onclick="deleteUser(${i})">Delete</button></td>
+      </tr>
+    `;
+  });
+
+  total.textContent = users.length;
+  localStorage.setItem("users50", JSON.stringify(users));
+}
+
+// Delete
+function deleteUser(index) {
+  users.splice(index, 1);
+  renderUsers();
+}
+
+// Form submit
+form.onsubmit = function(e) {
+  e.preventDefault();
+  errorMsg.textContent = "";
+
+  if (nameInput.value === "" || emailInput.value === "") {
+    errorMsg.textContent = "All fields are required";
+    return;
+  }
+
+  users.push({
+    name: nameInput.value,
+    email: emailInput.value
+  });
+
+  nameInput.value = "";
+  emailInput.value = "";
+
+  renderUsers();
+};
+
+// Load on start
+renderUsers();
+
+</script>
+</body>
+</html>
